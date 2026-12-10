@@ -1,0 +1,499 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CRICSTAR WHITE CORPORATE & STADIUM THEME
+   ========================================================================== */
+:root {
+  --cs-bg: #ffffff;
+  --cs-bg-alt: #f8fafc;
+  --cs-bg-deep: #f1f5f9;
+  --cs-surface: rgba(255, 255, 255, 0.94);
+  --cs-surface-elevated: #ffffff;
+  --cs-border: #e2e8f0;
+  --cs-border-strong: rgba(234, 88, 12, 0.42);
+
+  --cs-text: #0f172a;
+  --cs-text-secondary: #334155;
+  --cs-text-muted: #64748b;
+
+  /* Corporate Accent Palette: Light Orange -> Dark Contrast Orange */
+  --cs-accent: #ea580c;
+  --cs-accent-bright: #ffc266;
+  --cs-accent-deep: #b83b00;
+  --cs-accent-glow: rgba(234, 88, 12, 0.25);
+
+  --cs-gold: #d97706;
+  --cs-gold-bright: #f59e0b;
+  --cs-gold-glow: rgba(217, 119, 6, 0.28);
+
+  --cs-electric-blue: #0284c7;
+  --cs-pitch-green: #059669;
+  --cs-ball-red: #dc2626;
+  --cs-purple: #9333ea;
+  --cs-magenta: #db2777;
+
+  --cs-font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --cs-font-sport: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --cs-font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --cs-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--cs-bg);
+    color: var(--cs-text);
+    font-family: var(--cs-font-body);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--cs-bg);
+    color: var(--cs-text);
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--cs-font-display);
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  .font-sport {
+    font-family: var(--cs-font-sport);
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  .font-scoreboard {
+    font-family: var(--cs-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   CORPORATE ARCHITECTURAL SURFACES & WHITE FROSTED CARDS
+   ========================================================================== */
+.stadium-glass {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gradient-border-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.05);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gradient-border-card:hover {
+  border-color: rgba(234, 88, 12, 0.48);
+  box-shadow:
+    0 20px 42px -14px rgba(234, 88, 12, 0.18),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   GPU-FRIENDLY KEYFRAME ANIMATIONS (transform & opacity only)
+   ========================================================================== */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-1.8deg);
+  }
+}
+
+@keyframes driftParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(10px, -20px, 0) scale(1.3);
+    opacity: 1;
+  }
+}
+
+@keyframes podiumGlow {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(-48%, -10px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseCta {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 159, 67, 0.58), 0 10px 30px -4px rgba(184, 59, 0, 0.72);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 159, 67, 0), 0 16px 40px -2px rgba(255, 194, 102, 0.8);
+  }
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes packShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-4px, -2px, 0) rotate(-2deg);
+  }
+  40% {
+    transform: translate3d(4px, 2px, 0) rotate(2deg);
+  }
+  60% {
+    transform: translate3d(-3px, 1px, 0) rotate(-1.5deg);
+  }
+  80% {
+    transform: translate3d(3px, -1px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes burstExpand {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bgCrossfade {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stumpHitLeft {
+  0%,
+  55% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(-18deg) translate3d(-6px, 4px, 0);
+  }
+}
+
+@keyframes stumpHitRight {
+  0%,
+  55% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: rotate(22deg) translate3d(8px, 3px, 0);
+  }
+}
+
+@keyframes bailFly {
+  0%,
+  55% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(18px, -28px, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ballBowl {
+  0% {
+    transform: translate3d(-140px, -18px, 0) scale(0.65);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(0, 6px, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(52px, -20px, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 60px), var(--ty, -90px), 0) rotate(var(--rot, 240deg)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.2s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: driftParticle 5.5s ease-in-out infinite;
+}
+
+.animate-podium-glow {
+  animation: podiumGlow 3.6s ease-in-out infinite;
+}
+
+.animate-gradient-pulse {
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+.animate-page-enter {
+  animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bg-crossfade {
+  animation: bgCrossfade 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 32s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+.animate-pack-shake {
+  animation: packShake 450ms ease-in-out infinite;
+}
+
+.animate-burst {
+  animation: burstExpand 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ball-bowl {
+  animation: ballBowl 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stump-left {
+  transform-origin: bottom center;
+  animation: stumpHitLeft 950ms ease-out forwards;
+}
+
+.animate-stump-right {
+  transform-origin: bottom center;
+  animation: stumpHitRight 950ms ease-out forwards;
+}
+
+.animate-bail-fly {
+  animation: bailFly 950ms ease-out forwards;
+}
+
+.animate-confetti-piece {
+  animation: confettiFly 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Holographic & Metallic Shine Sweep */
+.rare-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.rare-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 208, 128, 0.24),
+    rgba(255, 123, 28, 0.3),
+    rgba(168, 46, 0, 0.24),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.rare-shine:hover::after {
+  animation: shineSweep 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary Corporate CTA (Light Orange -> Dark Contrast Orange) */
+.btn-cricstar-primary {
+  background: linear-gradient(135deg, #ffc266 0%, #ff7b1c 52%, #c94000 100%);
+  color: #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 22px -8px rgba(234, 88, 12, 0.55);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms ease;
+}
+
+.btn-cricstar-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 28px -6px rgba(234, 88, 12, 0.65);
+}
+
+.btn-cricstar-primary:active {
+  transform: translateY(0);
+}
+
+.btn-cricstar-secondary {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.btn-cricstar-secondary:hover {
+  transform: translateY(-1px);
+  border-color: #ea580c;
+  background: #fff7ed;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid #ea580c;
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-drift,
+  .animate-podium-glow,
+  .animate-gradient-pulse,
+  .animate-page-enter,
+  .animate-bg-crossfade,
+  .animate-ticker,
+  .animate-pack-shake,
+  .animate-burst,
+  .animate-ball-bowl,
+  .animate-stump-left,
+  .animate-stump-right,
+  .animate-bail-fly,
+  .animate-confetti-piece,
+  .btn-cricstar-primary {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rare-shine:hover::after {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

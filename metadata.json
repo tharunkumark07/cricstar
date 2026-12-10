@@ -1,0 +1,6 @@
+{
+  "name": "CricStar",
+  "description": "Collect, trade, and battle with iconic cricketer cards inside Discord. The ultimate Cricket DEX bot for cricket fans and server communities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
